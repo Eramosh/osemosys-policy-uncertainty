@@ -1,10 +1,10 @@
 # Climate policy under uncertainty in an OSeMOSYS model
 
-**Question.** Poland's power system can be pushed towards zero emissions with an emission cap or with a carbon
+**Question.** The power system can be pushed towards zero emissions with an emission cap or with a carbon
 price. How do the two policies behave when the future is uncertain, and which uncertainty has the most impact?
 
 **Method.**
-1. Take an existing OSeMOSYS model of the Polish power system (built in MUIO, 2023-2050, electricity only).
+1. Take an existing OSeMOSYS model (built in MUIO, 2023-2050, electricity only).
    The model equations are not changed.
 2. Draw 150 possible futures (demand, gas price, how fast wind and solar can be built, nuclear delay).
 3. Solve every future under both policies: 300 runs of the real model.
@@ -15,7 +15,7 @@ price. How do the two policies behave when the future is uncertain, and which un
 
 | Policy | What it is |
 |---|---|
-| Emission cap (`cap`) | Based on Poland's NECP: emissions at most 78.7 Mt/yr in 2030-39, 25.8 Mt/yr in 2040-49, 0 in 2050 |
+| Emission cap (`cap`) | Based on NECP: emissions at most 78.7 Mt/yr in 2030-39, 25.8 Mt/yr in 2040-49, 0 in 2050 |
 | Carbon price (`price`) | No emission cap. Emitting costs 60 EUR/t in 2026, rising in a straight line to 200 EUR/t in 2050 |
 
 ## The four uncertainties
@@ -33,7 +33,7 @@ The ranges are illustrative, not forecasts. Years before 2026 are not changed.
 
 ```
 model/model_muio_v5.3.txt   OSeMOSYS model file shipped with MUIO v5.3 
-model/data_poland.txt       the data file exported from MUIO
+model/data.txt              the data file exported from MUIO
 model/data_processed.txt    the same data plus the extra sets MUIO adds before solving 
 run_experiment.py           changes the data, solves the model, saves results.csv
 analyse.py                  Trains ML random forest, analyses results, makes the tables and figures in output/
@@ -95,7 +95,7 @@ trusted inside the ranges it was trained on, and it must always be checked again
 
 ## Ethics and attribution
 
-- The OSeMOSYS model (`model/data_poland.txt`) was built by Emilia Ramos Hidalgo, Sonali Sonali, Rose Capistrant and Mia Reichow. It is used here with the agreement of my co-authors.
+- The OSeMOSYS model (`model/data.txt`) was built by Emilia Ramos Hidalgo, Sonali Sonali, Rose Capistrant and Mia Reichow. It is used here with the agreement of my co-authors.
 - The work in this repository is my own.
 - The code was written with the help of an AI assistant (Claude).
 - The OSeMOSYS model file is the one distributed with MUIO v5.3 (open source, Apache 2.0 licence).
